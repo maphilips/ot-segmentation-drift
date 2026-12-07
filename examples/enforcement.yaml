@@ -1,0 +1,14 @@
+# Control-plane rule set as actually written on the segmentation
+# firewall. First match wins. This is intentionally not a clean mirror
+# of the conduits: it contains a stale over-broad permit (R90) that
+# sanctions nothing in policy but allows real traffic, which is how most
+# drift is actually enabled in the field.
+
+rules:
+  - {id: R1,  action: permit, src: "10.10.0.0/16", dst: "10.20.0.0/16", proto: tcp, ports: [443], description: "IT to DMZ historian"}
+  - {id: R2,  action: permit, src: "10.20.0.0/16", dst: "10.10.0.0/16", proto: tcp, ports: [443], description: "DMZ to IT return"}
+  - {id: R3,  action: permit, src: "10.20.0.0/16", dst: "10.30.0.0/16", proto: tcp, ports: [443, 4840], description: "DMZ to Operations"}
+  - {id: R4,  action: permit, src: "10.30.0.0/16", dst: "10.20.0.0/16", proto: tcp, ports: [443, 4840], description: "Operations to DMZ return"}
+  - {id: R5,  action: permit, src: "10.30.0.0/16", dst: "10.40.0.0/16", proto: tcp, ports: [502, 44818], description: "Operations supervisory to Control"}
+  - {id: R90, action: permit, src: "10.10.0.0/16", dst: "10.40.0.0/16", proto: any, ports: [], description: "LEGACY vendor remote support, never removed"}
+  - {id: DENY, action: deny, src: "any", dst: "any", proto: any, ports: [], description: "default deny"}

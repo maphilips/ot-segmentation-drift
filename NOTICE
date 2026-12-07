@@ -1,0 +1,23 @@
+OT Segmentation Drift Checker
+Copyright (c) 2026 Mayokun Adegbite. All rights reserved except as
+granted by the LICENSE.
+
+Required Notice: Copyright (c) 2026 Mayokun Adegbite.
+(This notice must be preserved in all copies and derivative works, per
+the PolyForm Noncommercial License 1.0.0.)
+
+PATENT PENDING. The method implemented by this software is the subject
+of US provisional patent application No. 64/144,746, filed 31 August
+2026 (sole inventor: Mayokun Adegbite). Formal title: "System and Method
+for Evidence-Weighted Detection of Operational-Technology Segmentation
+Drift Using Document-Derived Intent Graphs and Enforcement-Path Proofs."
+
+LICENSE: PolyForm Noncommercial License 1.0.0 (SPDX:
+PolyForm-Noncommercial-1.0.0). Noncommercial use is permitted. The
+patent grant under that license is limited to the permitted
+noncommercial use. Commercial use of the software or the patented method
+requires a separate written license from the author.
+
+This repository contains only subject matter already disclosed in the
+above provisional application. Later improvements, tuning and deployment
+specifics are retained by the author and are not published here.

@@ -1,0 +1,54 @@
+# Zone and conduit policy for a four-zone utility OT reference network.
+# This is the document the method derives its intent graph from. In a
+# real deployment it is the same segmentation design an operator already
+# maintains for IEC 62443 compliance.
+
+zones:
+  - id: enterprise
+    name: Enterprise IT
+    level: 1
+    networks: ["10.10.0.0/16"]
+    description: Business IT, user workstations, directory services
+  - id: dmz
+    name: Industrial DMZ
+    level: 2
+    networks: ["10.20.0.0/16"]
+    description: Brokered exchange between IT and OT (historian replica, jump host)
+  - id: operations
+    name: Operations
+    level: 3
+    networks: ["10.30.0.0/16"]
+    description: SCADA servers, HMIs, engineering workstations
+  - id: control
+    name: Basic Control
+    level: 4
+    networks: ["10.40.0.0/16"]
+    description: PLCs, RTUs, field controllers
+
+conduits:
+  - id: C1
+    src_zone: enterprise
+    dst_zone: dmz
+    bidirectional: true
+    description: Historian replication IT to DMZ
+    services:
+      - {proto: tcp, port: 443, name: https}
+  - id: C2
+    src_zone: dmz
+    dst_zone: operations
+    bidirectional: true
+    description: Historian and OPC UA between DMZ and Operations
+    services:
+      - {proto: tcp, port: 443, name: https}
+      - {proto: tcp, port: 4840, name: opcua}
+  - id: C3
+    src_zone: operations
+    dst_zone: control
+    bidirectional: false
+    description: Supervisory polling of field devices
+    services:
+      - {proto: tcp, port: 502, name: modbus}
+      - {proto: tcp, port: 44818, name: enip}
+
+# Note: there is deliberately no conduit enterprise<->operations,
+# enterprise<->control, or dmz<->control. Any such traffic is drift.
