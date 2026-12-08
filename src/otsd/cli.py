@@ -10,6 +10,7 @@ from .enforce import load_rules
 from .intent import load_policy
 from .observe import observed_edges
 from .report import to_json, to_text
+from .visual import to_html
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -25,7 +26,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--policy", required=True, help="zone/conduit policy document (YAML)")
     p.add_argument("--enforcement", required=True, help="control-plane rule set (YAML)")
     p.add_argument("--conn", required=True, help="Zeek conn.log to analyse")
-    p.add_argument("--format", choices=("text", "json"), default="text")
+    p.add_argument(
+        "--format",
+        choices=("text", "json", "html"),
+        default="text",
+        help="text report, machine-readable JSON, or a visual HTML report",
+    )
     p.add_argument("--out", help="write the report to this file instead of stdout")
     p.add_argument(
         "--fail-on",
@@ -46,10 +52,23 @@ def main(argv=None) -> int:
     edges = observed_edges(args.conn)
     findings = analyze(intent, edges, rules)
 
-    rendered = to_json(findings, intent) if args.format == "json" else to_text(findings, intent)
-    if args.out:
-        with open(args.out, "w", encoding="utf-8") as fh:
+    out_path = args.out
+    if args.format == "html":
+        rendered = to_html(
+            findings,
+            intent,
+            {"policy": args.policy, "enforcement": args.enforcement, "conn": args.conn},
+        )
+        out_path = out_path or "otsd-report.html"
+    elif args.format == "json":
+        rendered = to_json(findings, intent)
+    else:
+        rendered = to_text(findings, intent)
+
+    if out_path:
+        with open(out_path, "w", encoding="utf-8") as fh:
             fh.write(rendered + "\n")
+        print(f"report written to {out_path}")
     else:
         print(rendered)
 

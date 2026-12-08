@@ -1,4 +1,4 @@
-﻿# OT Segmentation Drift Checker
+# OT Segmentation Drift Checker
 
 Evidence-weighted detection of operational-technology segmentation
 drift, using a document-derived IEC 62443 intent graph and
@@ -66,6 +66,17 @@ otsd --policy examples/policy.yaml --enforcement examples/enforcement.yaml \
 otsd ... --fail-on HIGH   # exit code 2 if any HIGH or CRITICAL finding
 ```
 
+A visual report you can open in a browser and print to PDF:
+
+```bash
+otsd --policy examples/policy.yaml --enforcement examples/enforcement.yaml \
+     --conn examples/conn.log --format html --out otsd-report.html
+```
+
+On Windows you can skip the command line entirely: double-click
+`run-demo.bat`, which locates Python, installs the one dependency, runs
+the analysis and opens the visual report.
+
 ## Example output
 
 ```
@@ -120,4 +131,3 @@ This repository implements only subject matter already disclosed in that
 provisional filing. It is deliberately not a complete productization: it
 omits tuning, deployment specifics and any later improvements, which are
 held separately.
-
